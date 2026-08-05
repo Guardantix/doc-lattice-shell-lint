@@ -247,7 +247,9 @@ Expected: no output. Same for the four single-file fixtures.
 
 - [ ] **Step 4: Commit** `feat: port frozen corpus, guard debt, baselines, research artifacts`
 
----### Task 5: Port the test suite (mechanical set)
+---
+
+### Task 5: Port the test suite (mechanical set)
 
 Everything except the two CLI-lockstep tests (Task 6), the workflow-pinning tests (Task 9), and
 the self-certification test (Task 8).
