@@ -19,7 +19,7 @@ jobs:
       - run: uv sync --locked --group dev
       - run: uv run --no-sync ruff check src/ tests/
       - run: uv run --no-sync ruff format --check src/ tests/
-      - run: uv run --no-sync pyright src/
+      - run: uv run --no-sync ty check src/
       - run: uv run --no-sync python scripts/check_typing_boundaries.py src/
 
   # --- semgrep start ---

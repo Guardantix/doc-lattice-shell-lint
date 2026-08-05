@@ -31,7 +31,7 @@ uv run --group dev pytest
 
 ## File Format
 
-- Python: ruff + pyright (see pyproject.toml)
+- Python: ruff + ty (see pyproject.toml)
 - Markdown: one sentence per line
 
 ## Worktree Path Guard

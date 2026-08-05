@@ -30,7 +30,7 @@ uv run --group dev pytest
 ### Type check
 
 ```bash
-uv run pyright src/
+uv run ty check src/
 ```
 
 ## Documentation
