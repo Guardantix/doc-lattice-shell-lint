@@ -16,20 +16,16 @@ authors = [
     {name = "Rick Passero", email = "24213466+riskandreason@users.noreply.github.com"},
 ]
 dependencies = [
-    "typer>=0.12",
-    "rich>=13",
-    "pydantic>=2",
+    "ruamel.yaml>=0.18",
 ]
 
 [dependency-groups]
 dev = [
     "pytest>=8.0",
     "pytest-cov>=6.0",
-    "pytest-mock>=3.12",
     "ruff>=0.5",
     "ty>=0.0.26",
     "pre-commit>=3.0",
-    "hypothesis>=6.0",
 ]
 
 [project.scripts]

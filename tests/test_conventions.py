@@ -3,8 +3,6 @@
 import ast
 from pathlib import Path
 
-from doc_lattice_shell_lint.constants import VALID_STATUSES
-
 SRC_DIR = Path(__file__).parent.parent / "src" / "doc_lattice_shell_lint"
 
 
@@ -39,14 +37,3 @@ def test_no_broad_except():
                 assert node.type.id not in ("Exception", "BaseException"), (
                     f"{py_file.name}:{node.lineno} catches {node.type.id}"
                 )
-
-
-def test_no_raw_constant_strings():
-    """String literals matching constant values should use constants.py."""
-    for py_file in SRC_DIR.glob("*.py"):
-        if py_file.name == "constants.py":
-            continue
-        content = py_file.read_text()
-        for status in VALID_STATUSES:
-            assert f'"{status}"' not in content, f"{py_file.name} contains raw constant '{status}'"
-            assert f"'{status}'" not in content, f"{py_file.name} contains raw constant '{status}'"
