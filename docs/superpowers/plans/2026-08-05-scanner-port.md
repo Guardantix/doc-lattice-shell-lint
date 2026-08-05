@@ -661,6 +661,12 @@ Any occurrence in MOVED files, and nothing else:
 | S6 | test literals `src/doc_lattice/github_ci/...` | `src/doc_lattice_shell_lint/...` |
 | W1 | ci.yml `REPLAYED_PATHS` / `BASE_GATE_INPUTS` package paths | per Task 9 Step 2 |
 
+Forced consequences of the rows above are also permitted when enumerated in the task report and
+audited in review: import reordering ruff I001 demands after a root rewrite (T1+M1), path-depth
+index changes where the new layout is one directory shallower (S5), assertion updates on values
+derived from rewritten constants (S2), and unused-import removals orphaned by the Task 5
+excision. Task 5's report carries the eight instances that occurred.
+
 NEVER rewritten (byte-identical): `doc[-_.]+lattice` regexes; `scan_doc_lattice_invocations`,
 `direct_doc_lattice_invocations`, `analyze_marker_taint` names; guard origin identifier strings;
 witness scripts; `DECLARED_TRANSPORTS` basenames; fixture paths (`tests/fixtures/...`,
