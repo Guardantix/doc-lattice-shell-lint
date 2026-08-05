@@ -333,6 +333,22 @@ jobs:
       - run: uv python install 3.14
       - run: uv sync --locked --group dev
 
+      - name: Refuse a tag that names a commit never merged to main
+        # The tag is the trigger, so every gate in `needs` reports on whatever tree the tag points
+        # at rather than on main. That is not enough on its own: a newly created ref reports an
+        # all-zero predecessor, so `guard-debt` resolves no base and goes green having compared
+        # nothing, and its slot in `needs` is satisfied by a no-op. A tag pushed at a branch that
+        # never merged would then release that branch. The merge-triggered original had this
+        # ancestry for free from the ref it ran on; here it is asserted, and asserted before the
+        # steps below spend anything on a tag that will not be released.
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin +refs/heads/main:refs/remotes/origin/main
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "tag does not name a commit merged to main; refusing to release" >&2
+            exit 1
+          fi
+
       - name: Reconcile the tag with the packaged version
         id: target
         # The tag names what the distribution will claim to be, and nothing else checks the two

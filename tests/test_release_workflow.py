@@ -4,7 +4,8 @@ Ported from doc-lattice, whose AD-7 splits a release into a privileged job that 
 identity, an unprivileged job that builds from it, and a credentialed job that runs no repository
 code. The trigger differs here: doc-lattice cuts a tag from a merge, while this package is
 released by pushing the tag itself, so the job below reconciles the tag it was given with the
-packaged version instead of deriving one.
+packaged version instead of deriving one, and asserts the ancestry a merge-triggered run had for
+free.
 """
 
 from pathlib import Path
@@ -19,11 +20,16 @@ _UPLOAD_ARTIFACT = "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607
 _DOWNLOAD_ARTIFACT = "actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093"
 _PYPI_PUBLISH = "pypa/gh-action-pypi-publish@cef221092ed1bacb1cc03d23a2d87d1d172e277b"
 _ARTIFACT_NAME = "release-distributions"
+_ANCESTRY = "Refuse a tag that names a commit never merged to main"
 _RECONCILE = "Reconcile the tag with the packaged version"
 
 
 def _named_step(job: dict[str, Any], name: str) -> dict[str, Any]:
     return next(step for step in job["steps"] if step.get("name") == name)
+
+
+def _step_index(job: dict[str, Any], name: str) -> int:
+    return next(index for index, step in enumerate(job["steps"]) if step.get("name") == name)
 
 
 def test_the_workflow_runs_on_the_tag_that_triggers_a_release() -> None:
@@ -62,6 +68,35 @@ def test_release_exposes_publish_coordination_outputs() -> None:
         "tag": "${{ steps.target.outputs.tag }}",
         "version": "${{ steps.target.outputs.version }}",
     }
+
+
+def test_a_tag_that_never_merged_to_main_is_refused() -> None:
+    # The gates in `needs` all report on the tree the tag points at, and none of them establishes
+    # that the tree ever merged. `guard-debt` in particular resolves an empty base for a newly
+    # created ref and goes green having compared nothing, so its slot is satisfied by a no-op.
+    # Without this step anyone able to push a tag could release a branch that never merged.
+    ancestry = _named_step(_WORKFLOW["jobs"]["release"], _ANCESTRY)
+
+    assert "set -euo pipefail" in ancestry["run"]
+    assert 'git merge-base --is-ancestor "$GITHUB_SHA" origin/main' in ancestry["run"]
+    assert "refusing to release" in ancestry["run"]
+
+
+def test_the_ancestry_check_fetches_the_branch_it_compares_against() -> None:
+    # `origin/main` is only a resolvable ref if it was fetched. Left to whatever the checkout
+    # happened to bring down, a missing remote-tracking ref would fail this step for the wrong
+    # reason on a good tag, and any change to the checkout's depth would silently decide it.
+    ancestry = _named_step(_WORKFLOW["jobs"]["release"], _ANCESTRY)
+
+    assert "git fetch --no-tags origin +refs/heads/main:refs/remotes/origin/main" in ancestry["run"]
+
+
+def test_the_ancestry_check_runs_before_the_release_spends_anything() -> None:
+    # Every step after it acts on the tag: the version reconciliation, the GitHub Release, and
+    # through the outputs, the build and the publish. A tag this refuses must reach none of them.
+    release = _WORKFLOW["jobs"]["release"]
+
+    assert _step_index(release, _ANCESTRY) < _step_index(release, _RECONCILE)
 
 
 def test_the_tag_is_reconciled_with_the_packaged_version_before_anything_is_built() -> None:
