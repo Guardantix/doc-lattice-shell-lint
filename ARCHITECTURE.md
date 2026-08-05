@@ -1,0 +1,15 @@
+# doc-lattice-shell-lint Architecture
+
+## System Overview
+
+> _Fill in during first development session._
+
+## Decision Log
+
+### AD-1: Initial Architecture
+
+**Date:** 2026-08-05
+**Status:** Accepted
+**Context:** Project scaffolded with initial structure.
+**Decision:** _Document key architectural decisions here._
+**Consequences:** _Describe trade-offs._
