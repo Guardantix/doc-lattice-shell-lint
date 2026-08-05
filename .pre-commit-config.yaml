@@ -9,6 +9,10 @@ repos:
       - id: check-toml
       - id: check-added-large-files
         args: ['--maxkb=500']
+        # shell_taint.py is a verbatim port of doc-lattice's taint analysis and exceeds the
+        # 500 KB guard on its own. Carved out by name so the guard keeps its strength for every
+        # other file; upstream only tolerates the same file because it grew there incrementally.
+        exclude: '^src/doc_lattice_shell_lint/shell_taint\.py$'
       - id: no-commit-to-branch
         args: ['--branch', 'main']
       - id: check-merge-conflict
