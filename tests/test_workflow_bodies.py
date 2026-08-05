@@ -52,12 +52,26 @@ def test_record_carries_the_path_it_was_read_from():
     assert {body.path for body in bodies} == {"workflows/release.yml"}
 
 
-def test_empty_jobs_yields_nothing():
-    assert list(iter_run_bodies(Path("ci.yml"), "name: CI\njobs:\n")) == []
+def test_empty_jobs_mapping_yields_nothing():
+    assert list(iter_run_bodies(Path("ci.yml"), "name: CI\njobs: {}\n")) == []
 
 
-def test_missing_jobs_yields_nothing():
-    assert list(iter_run_bodies(Path("ci.yml"), "name: CI\non: [push]\n")) == []
+def test_missing_jobs_raises_config_error():
+    # A mapping document with no jobs table is not a workflow, so it is refused rather than
+    # certified vacuously. An action.yml or a compose file handed to the lint lands here.
+    with pytest.raises(ConfigError) as excinfo:
+        list(iter_run_bodies(Path("action.yml"), "name: Composite\nruns:\n  using: composite\n"))
+
+    assert "action.yml" in str(excinfo.value)
+    assert "jobs" in str(excinfo.value)
+
+
+def test_null_jobs_raises_config_error():
+    with pytest.raises(ConfigError) as excinfo:
+        list(iter_run_bodies(Path("ci.yml"), "name: CI\njobs:\n"))
+
+    assert "ci.yml" in str(excinfo.value)
+    assert "jobs" in str(excinfo.value)
 
 
 def test_job_without_steps_yields_nothing():

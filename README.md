@@ -35,7 +35,7 @@ Exit codes:
 |------|---------|
 | 0 | Every scanned body certified. |
 | 2 | At least one body did not certify. |
-| 1 | An input could not be read, was not UTF-8 text, or was an unparseable workflow document. |
+| 1 | An input could not be read, was not UTF-8 text, or was refused as a workflow document. |
 
 Each finding is one line on stdout, `LOCATION: VERDICT GUARD REASON`, where `LOCATION` is the
 path for `scan` and `path:job:step` for `scan-workflow`, and `GUARD` is `-` when the verdict
@@ -52,7 +52,10 @@ disclosed limitation rather than a gap to be closed by growing the reader.
 
 Anything that is not a mapping where the workflow schema requires one is refused with the
 offending path named, so a file handed to `scan-workflow` by mistake reports itself instead of
-certifying vacuously. An absent or empty `jobs`, and a job without `steps`, yield nothing.
+certifying vacuously. A workflow has to have a jobs table, so a document with no `jobs` key, or
+with an explicit `jobs:` whose value is null, is refused on the same ground: an `action.yml` or a
+compose file would otherwise scan clean and exit 0. A `jobs` mapping with no entries is a table
+that is present and empty, and it yields nothing, as does a job without `steps`.
 
 ### Test
 

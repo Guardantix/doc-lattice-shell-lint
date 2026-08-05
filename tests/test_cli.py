@@ -161,6 +161,26 @@ def test_scan_workflow_malformed_yaml_exits_one(tmp_path, capsys):
     assert target in captured.err
 
 
+def test_scan_workflow_document_without_jobs_exits_one(tmp_path, capsys):
+    target = write(tmp_path, "action.yml", "name: Composite\nruns:\n  using: composite\n")
+
+    assert cli.main(["scan-workflow", target]) == 1
+
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert target in captured.err
+
+
+def test_scan_workflow_empty_jobs_mapping_exits_zero(tmp_path, capsys):
+    target = write(tmp_path, "ci.yml", "name: CI\njobs: {}\n")
+
+    assert cli.main(["scan-workflow", target]) == 0
+
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert captured.err == ""
+
+
 def test_scan_workflow_non_mapping_document_exits_one(tmp_path, capsys):
     target = write(tmp_path, "list.yml", "- one\n- two\n")
 

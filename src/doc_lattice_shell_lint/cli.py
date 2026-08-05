@@ -13,9 +13,9 @@ Exit codes are the contract:
 - `0`: every scanned body certified.
 - `2`: at least one body did not certify, either because a guard stopped the scan or because
   authored marker flow reached an execution sink.
-- `1`: an input could not be read, was not UTF-8 text, or was a workflow document that could not
-  be parsed. Nothing was scanned, so a clean exit was never available. Usage errors exit with
-  argparse's own status.
+- `1`: an input could not be read, was not UTF-8 text, or was refused as a workflow document,
+  which includes a document carrying no jobs table. Nothing was scanned, so a clean exit was
+  never available. Usage errors exit with argparse's own status.
 
 Each finding is one line on stdout, `LOCATION: VERDICT GUARD REASON`, where `LOCATION` is the
 path for `scan` and `path:job:step` for `scan-workflow`, and `GUARD` is `-` when the verdict

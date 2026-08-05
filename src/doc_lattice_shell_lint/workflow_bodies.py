@@ -12,8 +12,18 @@ semantics, it needs a different reader, not a larger one here.
 
 Malformed input is refused rather than skipped. Anything that is not a mapping where the workflow
 schema requires one raises `ConfigError` naming the offending path, so a file handed to the lint
-by mistake reports itself instead of certifying vacuously. The two shapes that legitimately carry
-no run body, an absent or empty `jobs`, and a job without `steps`, yield nothing.
+by mistake reports itself instead of certifying vacuously.
+
+A workflow has to have a jobs table, so a document carrying no `jobs` key is not a workflow and is
+refused too. Without that rule an `action.yml`, a compose file or any other mapping document would
+scan clean, which is exactly the vacuous certification the paragraph above disclaims. An explicit
+`jobs:` with a null value is refused on the same ground: a null jobs table is no more scannable
+than an absent one, and reading it as "no jobs" would let a truncated or half-edited workflow
+certify. A `jobs` that is a mapping with no entries is a different statement, a table that is
+present and empty, and yields nothing.
+
+The shapes that legitimately carry no run body, an empty `jobs` mapping and a job without `steps`,
+yield nothing.
 """
 
 from __future__ import annotations
@@ -60,8 +70,8 @@ def iter_run_bodies(path: Path, text: str) -> Iterator[RunBody]:
         One record per `run` scalar, in document order.
 
     Raises:
-        ConfigError: The document does not parse, or its `jobs`, a job, a step, or a `run` value
-            is not the shape the workflow schema requires.
+        ConfigError: The document does not parse, carries no jobs table, or its `jobs`, a job, a
+            step, or a `run` value is not the shape the workflow schema requires.
     """
     location = str(path)
     document = _load_document(location, text)
@@ -69,7 +79,7 @@ def iter_run_bodies(path: Path, text: str) -> Iterator[RunBody]:
         raise ConfigError(f"{location}: workflow document is not a mapping")
     jobs = document.get("jobs")
     if jobs is None:
-        return
+        raise ConfigError(f"{location}: workflow document carries no 'jobs' table")
     if not isinstance(jobs, dict):
         raise ConfigError(f"{location}: 'jobs' is not a mapping")
     for job_id, job in jobs.items():
