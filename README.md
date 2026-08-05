@@ -19,7 +19,40 @@ uv sync --group dev
 
 ```bash
 uv run doc-lattice-shell-lint --help
+uv run doc-lattice-shell-lint scan script.sh
+uv run doc-lattice-shell-lint scan-workflow .github/workflows/ci.yml
 ```
+
+## CLI
+
+`scan FILE...` treats each file as a shell script; a single `-` reads the script from stdin and
+reports it as `<stdin>`. `scan-workflow FILE...` lifts every `jobs.*.steps[*].run` body out of
+each workflow and scans each one.
+
+Exit codes:
+
+| Code | Meaning |
+|------|---------|
+| 0 | Every scanned body certified. |
+| 2 | At least one body did not certify. |
+| 1 | An input could not be read, was not UTF-8 text, or was an unparseable workflow document. |
+
+Each finding is one line on stdout, `LOCATION: VERDICT GUARD REASON`, where `LOCATION` is the
+path for `scan` and `path:job:step` for `scan-workflow`, and `GUARD` is `-` when the verdict
+carries no guard identity. Input errors go to stderr. Usage errors exit with argparse's own
+status.
+
+### Run-body extraction is deliberately minimal
+
+The extractor is a safe-YAML reader, not a workflow model. It yields every `run` scalar under
+`jobs.*.steps[*]` and resolves nothing else: no `shell:` key, no workflow or job defaults, no
+matrices, no expressions. Every body it yields is scanned as Bash, so a `shell: python` step is
+scanned as Bash too. For an accident lint the loud direction is the safe one, and this is a
+disclosed limitation rather than a gap to be closed by growing the reader.
+
+Anything that is not a mapping where the workflow schema requires one is refused with the
+offending path named, so a file handed to `scan-workflow` by mistake reports itself instead of
+certifying vacuously. An absent or empty `jobs`, and a job without `steps`, yield nothing.
 
 ### Test
 

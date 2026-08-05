@@ -69,3 +69,6 @@ ignore = ["ANN401"]
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S101", "S106", "T201", "ANN", "PLR2004"]
 "scripts/**" = ["T201", "S"]
+# The CLI's product is the text it writes; findings on stdout and input errors on stderr are its
+# interface, so `print` is the implementation rather than a leftover debug statement.
+"src/doc_lattice_shell_lint/cli.py" = ["T201"]
