@@ -5,6 +5,11 @@ repos:
     hooks:
       - id: trailing-whitespace
       - id: end-of-file-fixer
+        # Archived third-party benchmark evidence: the bytes are the record, so the fixer must
+        # not append a final newline to it. Carried over from upstream doc-lattice, which
+        # excludes the same directory for the same reason. That directory's own .gitattributes
+        # disables line-ending normalization for the same purpose.
+        exclude: '^docs/research/2026-07-bash-parser-benchmark/'
       - id: check-yaml
       - id: check-toml
       - id: check-added-large-files
@@ -51,3 +56,11 @@ repos:
       - id: detect-secrets
         args: ['--baseline', '.secrets.baseline',
                 '--exclude-lines', '^\s*rev: "?[0-9a-f]{40}"?(\s+# frozen: \S+)?\s*$']
+        # The checkpoint corpus is a frozen record of SHA-256 script digests, which read as
+        # high-entropy hex. Upstream doc-lattice instead records all 602 of them in its
+        # baseline; here that would put the digests' hashes in .secrets.baseline, where
+        # gitleaks then reads them as generic API keys. Excluding the directory avoids that
+        # without weakening either scanner: every file in it is pinned byte for byte by
+        # MANIFEST.sha256, which scripts/checkpoint_manifest.py --check enforces, so content
+        # cannot change here unnoticed. The exclusion is scoped to that directory alone.
+        exclude: '^tests/fixtures/github_ci_checkpoint/'
