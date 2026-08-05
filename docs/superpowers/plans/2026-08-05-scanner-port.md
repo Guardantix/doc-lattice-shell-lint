@@ -115,11 +115,14 @@ CLI in Task 7 is argparse. Keep ty exactly as the maintainer configured it.)
 
 - [ ] **Step 3: In `tests/test_conventions.py`**, remove `test_no_raw_constant_strings` and the
   `VALID_STATUSES` import (its source module is gone). Keep the other three convention tests.
-- [ ] **Step 4: `uv lock` then `uv sync --group dev`.** `tests/test_cli.py` will fail to import
-  (typer removed); that is expected until Task 7. Run everything else:
-  `uv run --group dev pytest --ignore=tests/test_cli.py` and
-  `uv run --group dev ruff check src tests` must pass.
-- [ ] **Step 5: Commit** `chore: trim scaffold placeholders and set dependencies`
+- [ ] **Step 4: Replace `src/doc_lattice_shell_lint/cli.py` with a minimal placeholder** (module
+  docstring noting Task 7 replaces it; `def main(argv: list[str] | None = None) -> int` that
+  prints nothing and returns 0; no typer/rich), and rewrite `tests/test_cli.py` to assert
+  `main([]) == 0`. This keeps ty, pytest, and the coverage gate green through Tasks 2-6.
+- [ ] **Step 5: `uv lock` then `uv sync --group dev`.** Then `uv run --group dev pytest`,
+  `uv run --group dev ruff check src tests`, and `uv run --group dev ty check src` must all pass,
+  coverage gate included.
+- [ ] **Step 6: Commit** `chore: trim scaffold placeholders and set dependencies`
 
 ---
 
