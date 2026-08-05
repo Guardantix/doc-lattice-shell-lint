@@ -1,6 +1,6 @@
 # doc-lattice-shell-lint
 
-doc-lattice
+Shell lint package for doc-lattice
 
 ## Project Info
 

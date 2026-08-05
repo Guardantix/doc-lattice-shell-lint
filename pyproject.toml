@@ -8,7 +8,7 @@ packages = ["src/doc_lattice_shell_lint"]
 [project]
 name = "doc-lattice-shell-lint"
 version = "0.1.0"
-description = "doc-lattice"
+description = "Shell lint package for doc-lattice"
 readme = "README.md"
 requires-python = ">=3.14"
 license = "MIT"
@@ -35,6 +35,10 @@ dev = [
 [project.scripts]
 doc-lattice-shell-lint = "doc_lattice_shell_lint.cli:main"
 
+# --- urls start ---
+[project.urls]
+Homepage = "https://github.com/Guardantix/doc-lattice-shell-lint"
+# --- urls end ---
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
