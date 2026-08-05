@@ -1,0 +1,21 @@
+{
+  "provenance": {
+    "captured": "2026-08-05",
+    "doc_lattice_commit": "38f00d6",
+    "source": "doc-lattice tests/test_github_ci_shell_scanner.py lockstep derivations"
+  },
+  "reconcile_flags": [
+    "--all",
+    "--dry-run",
+    "--recover"
+  ],
+  "reconcile_options_with_arguments": [
+    "--config",
+    "--format",
+    "--ref"
+  ],
+  "root_options": [
+    "--no-color",
+    "--version"
+  ]
+}
