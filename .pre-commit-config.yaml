@@ -23,6 +23,10 @@ repos:
       - id: check-merge-conflict
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
+    # This hook's ruff and the dev group's ruff (pinned ==0.15.20 in pyproject.toml) are two
+    # separate pins of the same tool, and both must cross the 0.16 boundary together: PLR0917 is
+    # preview-gated below it and stable at it, so upgrading one alone makes the hook and
+    # `uv run ruff check` disagree about this tree.
     rev: d1b833175a5d08a925900115526febd8fe71c98e  # frozen: v0.15.11
     hooks:
       - id: ruff
