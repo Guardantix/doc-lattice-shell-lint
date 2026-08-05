@@ -33,10 +33,17 @@ runs, STOP and re-pin with the maintainer. The extraction decision record is
   (`scanner.*` strings), witness scripts in `guard_witnesses.py`, and the fuzz baseline TSV
   header `# doc-lattice shell taint fuzzer baseline` stay byte-identical.
 - **Frozen artifacts stay byte-identical:** `tests/fixtures/github_ci_checkpoint/` (entire tree
-  including `MANIFEST.sha256`), `tests/fixtures/shell_guard_debt.json`,
-  `tests/fixtures/shell_guard_retirements.json`,
+  including `MANIFEST.sha256`), `tests/fixtures/shell_guard_retirements.json`,
   `tests/fixtures/corpus_differential_acknowledgements.json`,
   `tests/fixtures/shell_taint_fuzz_baseline.tsv`. Never regenerate any of them in this port.
+- **Amendment (Task 5 finding):** `tests/fixtures/shell_guard_debt.json` is NOT byte-portable
+  across the package rename: origin fingerprints hash the guarded modules' import statements,
+  which carry the dotted package root. It is regenerated EXACTLY ONCE, at Task 5, via
+  `check_guard_inventory.py --emit-debt`, under this identity proof: the origin id set, record
+  count, and every non-fingerprint field must be identical to the doc-lattice fixture, with only
+  `fingerprint` values differing; the diff proving this is committed to the task report. This is
+  the upstream-sanctioned "guard legitimately moves" case (every guard moved repos). Any later
+  regeneration falls back under the never rule.
 - **`src/doc_lattice_shell_lint/` still matches the marker regex** (`doc` + `_` + `lattice`).
   Every workflow workaround that binds such paths through env vars (the `REPLAYED_PATHS`
   binding with its AD-17 comment) must be preserved, not simplified away.
