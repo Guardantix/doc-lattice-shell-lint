@@ -18,8 +18,8 @@ directly. The control that holds that line is human review of workflow changes, 
 adopting repository's own branch governance.
 
 Known certify-anyway and over-refusal corner cases inside the disclosed model are accepted
-behavior, not defects. [AD-23](ARCHITECTURE.md) owns that scope and the three classes of change
-that remain in it.
+behavior, not defects. [SL-2](ARCHITECTURE.md) owns that scope and the three classes of change
+that remain in it, restating the freeze AD-23 first recorded in doc-lattice.
 
 ## Install
 

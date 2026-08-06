@@ -8,7 +8,8 @@ extracted verbatim from doc-lattice at commit `38f00d6` on 2026-08-05.
 - [README.md](README.md) owns supported user behavior, the CLI contract, provenance, and the
   release procedure.
 - [ARCHITECTURE.md](ARCHITECTURE.md) owns durable decisions: AD-17 through AD-23 inherited from
-  doc-lattice, and SL-1, which owns the extraction and the frozen scope.
+  doc-lattice, SL-1, which owns the extraction, and SL-2, which owns the frozen scope and the
+  triage disposition that follows from it.
 - [CHANGELOG.md](CHANGELOG.md) owns release history.
 - [roadmap.md](roadmap.md) owns future direction.
 
