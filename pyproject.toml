@@ -16,20 +16,16 @@ authors = [
     {name = "Rick Passero", email = "24213466+riskandreason@users.noreply.github.com"},
 ]
 dependencies = [
-    "typer>=0.12",
-    "rich>=13",
-    "pydantic>=2",
+    "ruamel.yaml>=0.18",
 ]
 
 [dependency-groups]
 dev = [
     "pytest>=8.0",
     "pytest-cov>=6.0",
-    "pytest-mock>=3.12",
-    "ruff>=0.5",
+    "ruff==0.15.20",
     "ty>=0.0.26",
     "pre-commit>=3.0",
-    "hypothesis>=6.0",
 ]
 
 [project.scripts]
@@ -73,3 +69,6 @@ ignore = ["ANN401"]
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S101", "S106", "T201", "ANN", "PLR2004"]
 "scripts/**" = ["T201", "S"]
+# The CLI's product is the text it writes; findings on stdout and input errors on stderr are its
+# interface, so `print` is the implementation rather than a leftover debug statement.
+"src/doc_lattice_shell_lint/cli.py" = ["T201"]

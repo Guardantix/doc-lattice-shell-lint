@@ -5,15 +5,28 @@ repos:
     hooks:
       - id: trailing-whitespace
       - id: end-of-file-fixer
+        # Archived third-party benchmark evidence: the bytes are the record, so the fixer must
+        # not append a final newline to it. Carried over from upstream doc-lattice, which
+        # excludes the same directory for the same reason. That directory's own .gitattributes
+        # disables line-ending normalization for the same purpose.
+        exclude: '^docs/research/2026-07-bash-parser-benchmark/'
       - id: check-yaml
       - id: check-toml
       - id: check-added-large-files
         args: ['--maxkb=500']
+        # shell_taint.py is a verbatim port of doc-lattice's taint analysis and exceeds the
+        # 500 KB guard on its own. Carved out by name so the guard keeps its strength for every
+        # other file; upstream only tolerates the same file because it grew there incrementally.
+        exclude: '^src/doc_lattice_shell_lint/shell_taint\.py$'
       - id: no-commit-to-branch
         args: ['--branch', 'main']
       - id: check-merge-conflict
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
+    # This hook's ruff and the dev group's ruff (pinned ==0.15.20 in pyproject.toml) are two
+    # separate pins of the same tool, and both must cross the 0.16 boundary together: PLR0917 is
+    # preview-gated below it and stable at it, so upgrading one alone makes the hook and
+    # `uv run ruff check` disagree about this tree.
     rev: d1b833175a5d08a925900115526febd8fe71c98e  # frozen: v0.15.11
     hooks:
       - id: ruff
@@ -47,3 +60,11 @@ repos:
       - id: detect-secrets
         args: ['--baseline', '.secrets.baseline',
                 '--exclude-lines', '^\s*rev: "?[0-9a-f]{40}"?(\s+# frozen: \S+)?\s*$']
+        # The checkpoint corpus is a frozen record of SHA-256 script digests, which read as
+        # high-entropy hex. Upstream doc-lattice instead records all 602 of them in its
+        # baseline; here that would put the digests' hashes in .secrets.baseline, where
+        # gitleaks then reads them as generic API keys. Excluding the directory avoids that
+        # without weakening either scanner: every file in it is pinned byte for byte by
+        # MANIFEST.sha256, which scripts/checkpoint_manifest.py --check enforces, so content
+        # cannot change here unnoticed. The exclusion is scoped to that directory alone.
+        exclude: '^tests/fixtures/github_ci_checkpoint/'

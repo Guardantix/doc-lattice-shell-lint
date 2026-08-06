@@ -1,0 +1,395 @@
+{
+  "records": [
+    {
+      "fingerprint": "8cc2-9290-6615-ad72-d85f-449d",
+      "origin_id": "scanner.case.terminator-outside-arm",
+      "path": "shell_scanner.py",
+      "qualname": "_ShellScanner._advance_case_body"
+    },
+    {
+      "fingerprint": "3db6-dc94-3d36-2e60-cdeb-4b8b",
+      "origin_id": "scanner.case.unbalanced-pattern-parenthesis",
+      "path": "shell_scanner.py",
+      "qualname": "_ShellScanner._consume_case_pattern_close"
+    },
+    {
+      "fingerprint": "0c03-c0e5-bfc2-b1d9-e09d-bae8",
+      "origin_id": "scanner.control-flow.frame-stack-mismatch",
+      "path": "shell_scanner.py",
+      "qualname": "_ShellScanner._freeze_control"
+    },
+    {
+      "fingerprint": "9994-b895-63e9-986d-9635-25d7",
+      "origin_id": "scanner.control-flow.freeze-without-taint-builder",
+      "path": "shell_scanner.py",
+      "qualname": "_ShellScanner._freeze_control"
+    },
+    {
+      "fingerprint": "4306-5066-a01c-14d1-fef0-fb4a",
+      "origin_id": "scanner.control-flow.if-branch-arity-mismatch",
+      "path": "shell_scanner.py",
+      "qualname": "_ShellScanner._finish_if"
+    },
+    {
+      "fingerprint": "4882-342f-9922-6793-6939-c023",
+      "origin_id": "scanner.control-flow.open-without-taint-builder",
+      "path": "shell_scanner.py",
+      "qualname": "_ShellScanner._open_control"
+    },
+    {
+      "fingerprint": "9065-dfa4-a7e8-3437-ae89-8a5e",
+      "origin_id": "scanner.control-flow.unfinished-case",
+      "path": "shell_scanner.py",
+      "qualname": "_ShellScanner._finish_case"
+    },
+    {
+      "fingerprint": "510d-9a31-2e4b-ecfa-ded1-5ec2",
+      "origin_id": "scanner.descriptor.unparsable",
+      "path": "shell_scanner.py",
+      "qualname": "_parse_static_descriptor"
+    },
+    {
+      "fingerprint": "ef5e-5a35-2d63-34b4-9840-1ee2",
+      "origin_id": "scanner.env-option.static-flag-with-value",
+      "path": "shell_scanner.py",
+      "qualname": "_skip_static_env_option"
+    },
+    {
+      "fingerprint": "b052-964b-d318-c133-bc17-7039",
+      "origin_id": "scanner.env-option.static-split-string",
+      "path": "shell_scanner.py",
+      "qualname": "_skip_static_env_option"
+    },
+    {
+      "fingerprint": "bfe4-bcb3-4527-50d9-0b3d-cee2",
+      "origin_id": "scanner.uv-tool.alternate-run-argv-expansion",
+      "path": "shell_scanner.py",
+      "qualname": "_uv_tool_payload_index"
+    },
+    {
+      "fingerprint": "0fe7-eb09-d635-a320-8315-9179",
+      "origin_id": "taint.brace.integer-not-decimal",
+      "path": "shell_taint.py",
+      "qualname": "_brace_integer"
+    },
+    {
+      "fingerprint": "62eb-341d-14c1-d810-d7a9-73d6",
+      "origin_id": "taint.contextualization.effect-edge-limit",
+      "path": "shell_taint.py",
+      "qualname": "_contextualize_evidence"
+    },
+    {
+      "fingerprint": "0448-e830-0f87-29c7-1a7d-f13d",
+      "origin_id": "taint.contextualization.state-alternative-limit",
+      "path": "shell_taint.py",
+      "qualname": "_contextualize_evidence"
+    },
+    {
+      "fingerprint": "0c72-dc96-f2e2-234f-d75c-1edc",
+      "origin_id": "taint.descriptor.input-alias-cycle",
+      "path": "shell_taint.py",
+      "qualname": "_resolve_input_descriptor_source"
+    },
+    {
+      "fingerprint": "a466-397d-9179-ab64-aa85-68ba",
+      "origin_id": "taint.descriptor.output-alias-cycle",
+      "path": "shell_taint.py",
+      "qualname": "_resolve_output_descriptor_source"
+    },
+    {
+      "fingerprint": "0d38-2559-f579-91cb-063d-2a18",
+      "origin_id": "taint.eval-ansi-c.unterminated-literal",
+      "path": "shell_taint.py",
+      "qualname": "_eval_ansi_c_literal"
+    },
+    {
+      "fingerprint": "b17f-1e75-8b86-42c8-1a34-dd47",
+      "origin_id": "taint.eval-conditional-writes.edge-limit",
+      "path": "shell_taint.py",
+      "qualname": "_append_eval_conditional_writes"
+    },
+    {
+      "fingerprint": "cf3a-6ae6-b490-c467-f98a-3ff9",
+      "origin_id": "taint.eval-descriptor.unparsable",
+      "path": "shell_taint.py",
+      "qualname": "_static_eval_descriptor"
+    },
+    {
+      "fingerprint": "f960-90c7-63c1-d6ae-857d-0924",
+      "origin_id": "taint.eval-discovery.update-limit",
+      "path": "shell_taint.py",
+      "qualname": "_EvalDiscoveryBudget.charge_update"
+    },
+    {
+      "fingerprint": "e8ed-b8c5-6a83-273b-3654-d833",
+      "origin_id": "taint.eval-discovery.work-limit",
+      "path": "shell_taint.py",
+      "qualname": "_EvalDiscoveryBudget.charge_work"
+    },
+    {
+      "fingerprint": "88dc-dcf7-9fc7-79e2-5362-df80",
+      "origin_id": "taint.eval-nameref.assignment-cycle",
+      "path": "shell_taint.py",
+      "qualname": "_static_eval_mutations.route_assignment"
+    },
+    {
+      "fingerprint": "0d07-d07f-b77d-5f8b-9045-af5c",
+      "origin_id": "taint.eval-payload.lex-error",
+      "path": "shell_taint.py",
+      "qualname": "_static_eval_program_commands"
+    },
+    {
+      "fingerprint": "bf2a-a88f-2ec6-006e-7844-7fb6",
+      "origin_id": "taint.eval-payload.metadata-exhausted",
+      "path": "shell_taint.py",
+      "qualname": "_static_eval_program_commands"
+    },
+    {
+      "fingerprint": "ca15-1e7f-0451-09af-2909-ae79",
+      "origin_id": "taint.eval-payload.metadata-residue",
+      "path": "shell_taint.py",
+      "qualname": "_static_eval_program_commands"
+    },
+    {
+      "fingerprint": "6889-f7d1-58b7-d8d2-850a-1584",
+      "origin_id": "taint.eval-payload.redirection-lexeme",
+      "path": "shell_taint.py",
+      "qualname": "_static_eval_program_commands"
+    },
+    {
+      "fingerprint": "7590-1230-4a1e-8af2-fee5-456c",
+      "origin_id": "taint.eval-prefix.unrepresentable-content",
+      "path": "shell_taint.py",
+      "qualname": "_static_eval_prefix_sink_marker_capable"
+    },
+    {
+      "fingerprint": "2d40-5a5b-2dea-3883-0554-22a7",
+      "origin_id": "taint.eval-syntax.append-non-concat",
+      "path": "shell_taint.py",
+      "qualname": "_eval_syntax_append"
+    },
+    {
+      "fingerprint": "d5ff-2340-d1be-8bb8-fc30-dd70",
+      "origin_id": "taint.eval-syntax.append-unbounded-expansion",
+      "path": "shell_taint.py",
+      "qualname": "_eval_syntax_append"
+    },
+    {
+      "fingerprint": "4d4c-1fd9-70c6-ca61-7c32-4805",
+      "origin_id": "taint.eval-syntax.brace-token-node-limit",
+      "path": "shell_taint.py",
+      "qualname": "_eval_syntax_token"
+    },
+    {
+      "fingerprint": "2efc-a740-55fb-c466-3e1a-1b0a",
+      "origin_id": "taint.eval-syntax.cleared-projection-without-widening",
+      "path": "shell_taint.py",
+      "qualname": "_EvalSyntaxState.__post_init__"
+    },
+    {
+      "fingerprint": "b663-48ad-8a4b-b3cf-3e18-360a",
+      "origin_id": "taint.eval-syntax.merge-assignment-edge-limit",
+      "path": "shell_taint.py",
+      "qualname": "_eval_syntax_merge_assignments"
+    },
+    {
+      "fingerprint": "e888-b10f-d22e-1063-aee0-ec5f",
+      "origin_id": "taint.eval-syntax.merge-decision-edge-limit",
+      "path": "shell_taint.py",
+      "qualname": "_eval_syntax_merge_decisions"
+    },
+    {
+      "fingerprint": "9949-facc-63a0-9f7d-3eed-2b44",
+      "origin_id": "taint.eval-syntax.record-assignment-edge-limit",
+      "path": "shell_taint.py",
+      "qualname": "_eval_syntax_record_assignment"
+    },
+    {
+      "fingerprint": "0c21-a94b-51b2-a93d-d293-4487",
+      "origin_id": "taint.eval-syntax.record-decision-edge-limit",
+      "path": "shell_taint.py",
+      "qualname": "_eval_syntax_record_decision"
+    },
+    {
+      "fingerprint": "c8a6-6145-ab50-723f-4b30-298a",
+      "origin_id": "taint.eval-syntax.replay-fixed-point-limit",
+      "path": "shell_taint.py",
+      "qualname": "_replay_eval_syntax_program"
+    },
+    {
+      "fingerprint": "92f7-7b5a-7270-fde0-8bb9-2ad2",
+      "origin_id": "taint.eval-syntax.solve-fixed-point-limit",
+      "path": "shell_taint.py",
+      "qualname": "_solve_eval_syntax_variables"
+    },
+    {
+      "fingerprint": "9b7a-6724-c7bf-36c2-0aa6-60a6",
+      "origin_id": "taint.eval-syntax.transition-reentry",
+      "path": "shell_taint.py",
+      "qualname": "_eval_syntax_variable_transition"
+    },
+    {
+      "fingerprint": "a5a7-1acf-2dee-9119-09cb-2260",
+      "origin_id": "taint.eval-syntax.transition-table-limit",
+      "path": "shell_taint.py",
+      "qualname": "_eval_syntax_variable_transition"
+    },
+    {
+      "fingerprint": "dbca-0582-d1ba-ac38-358d-23dd",
+      "origin_id": "taint.eval-syntax.unbounded-parameter-program",
+      "path": "shell_taint.py",
+      "qualname": "_eval_syntax_variable_transition"
+    },
+    {
+      "fingerprint": "1f50-35e4-9269-1b5c-1f93-2e7e",
+      "origin_id": "taint.evidence.nested-scope-output",
+      "path": "shell_taint.py",
+      "qualname": "_validated_output_scope_refs"
+    },
+    {
+      "fingerprint": "61a9-b94c-6edc-01aa-82de-e662",
+      "origin_id": "taint.evidence.output-command-ref",
+      "path": "shell_taint.py",
+      "qualname": "_validated_output_scope_refs"
+    },
+    {
+      "fingerprint": "9aba-dc07-edda-b9ba-0406-8f7a",
+      "origin_id": "taint.evidence.output-graph-cycle",
+      "path": "shell_taint.py",
+      "qualname": "_validate_nested_evidence"
+    },
+    {
+      "fingerprint": "033f-d62c-ac99-eed1-1025-2259",
+      "origin_id": "taint.evidence.output-scope-cycle",
+      "path": "shell_taint.py",
+      "qualname": "_validated_output_scope_refs"
+    },
+    {
+      "fingerprint": "52e1-9aa0-a3a5-68af-cb2f-b575",
+      "origin_id": "taint.evidence.scope-environment-cycle",
+      "path": "shell_taint.py",
+      "qualname": "_scope_environment_ids"
+    },
+    {
+      "fingerprint": "fe02-d7e9-ac94-69d2-60a8-13df",
+      "origin_id": "taint.evidence.scope-input-cycle",
+      "path": "shell_taint.py",
+      "qualname": "_scope_input_commands"
+    },
+    {
+      "fingerprint": "145d-a6a0-bfd9-c3ec-f062-e35b",
+      "origin_id": "taint.evidence.scope-input-resolution-cycle",
+      "path": "shell_taint.py",
+      "qualname": "_resolved_scope_inputs"
+    },
+    {
+      "fingerprint": "56ff-71a5-abf7-97dd-1348-b512",
+      "origin_id": "taint.evidence.scope-parent-cycle",
+      "path": "shell_taint.py",
+      "qualname": "_validate_nested_evidence"
+    },
+    {
+      "fingerprint": "8112-abf4-c383-d05f-381c-1f77",
+      "origin_id": "taint.function-effects.unstructured-segment",
+      "path": "shell_taint.py",
+      "qualname": "_contextualize_evidence.ordered_effects"
+    },
+    {
+      "fingerprint": "7bea-181f-5718-e819-dab6-cf20",
+      "origin_id": "taint.function-positional.dynamic-call-argument",
+      "path": "shell_taint.py",
+      "qualname": "_contextualize_evidence.positional_call_contents"
+    },
+    {
+      "fingerprint": "73ea-cf6c-fe22-445c-3cf1-a912",
+      "origin_id": "taint.function-positional.effect-shift-underflow",
+      "path": "shell_taint.py",
+      "qualname": "_contextualize_evidence.apply_effect_positional_mutation"
+    },
+    {
+      "fingerprint": "325d-4d2d-685c-bed4-a0f1-4c33",
+      "origin_id": "taint.function-positional.effect-shift-unknown-arguments",
+      "path": "shell_taint.py",
+      "qualname": "_contextualize_evidence.apply_effect_positional_mutation"
+    },
+    {
+      "fingerprint": "eb29-f36a-0962-fff6-3b51-2701",
+      "origin_id": "taint.function-positional.exact-set-unknown-operands",
+      "path": "shell_taint.py",
+      "qualname": "_contextualize_evidence.apply_exact_positional_mutation"
+    },
+    {
+      "fingerprint": "08d8-1582-8a71-a6c9-15cb-4a16",
+      "origin_id": "taint.function-positional.exact-set-unresolved-value",
+      "path": "shell_taint.py",
+      "qualname": "_contextualize_evidence.apply_exact_positional_mutation"
+    },
+    {
+      "fingerprint": "b2fc-8c51-addd-8575-97a2-9237",
+      "origin_id": "taint.function-positional.exact-shift-dynamic-operand",
+      "path": "shell_taint.py",
+      "qualname": "_contextualize_evidence.apply_exact_positional_mutation"
+    },
+    {
+      "fingerprint": "c448-92a3-e6b6-9eed-0231-3190",
+      "origin_id": "taint.function-positional.exact-shift-non-numeric",
+      "path": "shell_taint.py",
+      "qualname": "_contextualize_evidence.apply_exact_positional_mutation"
+    },
+    {
+      "fingerprint": "f132-49bb-2bd2-c1ba-e187-5b21",
+      "origin_id": "taint.function-positional.index-digit-limit",
+      "path": "shell_taint.py",
+      "qualname": "_substitute_function_positionals"
+    },
+    {
+      "fingerprint": "bdfc-8d24-5bfd-8007-9db6-9c22",
+      "origin_id": "taint.function-positional.unresolved-bind-value",
+      "path": "shell_taint.py",
+      "qualname": "_contextualize_evidence.bind_exact_positionals"
+    },
+    {
+      "fingerprint": "7b39-28de-f9ad-6772-8952-9ac9",
+      "origin_id": "taint.function-positional.unsupported-bind-arguments",
+      "path": "shell_taint.py",
+      "qualname": "_contextualize_evidence.bind_exact_positionals"
+    },
+    {
+      "fingerprint": "8de6-28d3-1cb8-03fe-e88a-ac9b",
+      "origin_id": "taint.function-positional.unsupported-call-arguments",
+      "path": "shell_taint.py",
+      "qualname": "_contextualize_evidence.positional_call_contents"
+    },
+    {
+      "fingerprint": "0afb-ad45-27f1-59ee-b35f-763d",
+      "origin_id": "taint.function-positional.unsupported-star-mutation",
+      "path": "shell_taint.py",
+      "qualname": "_substitute_function_positionals"
+    },
+    {
+      "fingerprint": "712a-bc01-b723-b708-4a7a-2e49",
+      "origin_id": "taint.local-substitution.multiple-results",
+      "path": "shell_taint.py",
+      "qualname": "_substitute_local_contents"
+    },
+    {
+      "fingerprint": "abfe-b375-52ff-4251-1590-6bd9",
+      "origin_id": "taint.local-substitution.unassembled-result",
+      "path": "shell_taint.py",
+      "qualname": "_substitute_local_contents"
+    },
+    {
+      "fingerprint": "d144-8cdf-41b0-7310-baa9-3fb5",
+      "origin_id": "taint.read.field-relocation",
+      "path": "shell_taint.py",
+      "qualname": "_project_read_value"
+    },
+    {
+      "fingerprint": "36b7-6c0d-c2da-f6b6-98b9-6da6",
+      "origin_id": "taint.read.ifs-field-alternatives",
+      "path": "shell_taint.py",
+      "qualname": "_project_read_value"
+    }
+  ],
+  "schema": 14
+}

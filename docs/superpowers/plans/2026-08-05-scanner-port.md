@@ -14,8 +14,9 @@ filesystem path constants change, per the rewrite table in the Appendix. New cod
 a run-body extractor, an argparse CLI, a frozen CLI-grammar fixture replacing two live-lockstep
 tests, and a rewritten self-certification test.
 
-**Tech Stack:** Python (uv, hatchling), ruff, ty (replacing scaffold pyright), pytest,
-ruamel.yaml (only runtime dep), GitHub Actions with SHA-pinned steps.
+**Tech Stack:** Python (uv, hatchling), ruff, ty (the maintainer already swapped the scaffold's
+pyright for ty in dev deps, pre-commit, and ci.yml), pytest, ruamel.yaml (only runtime dep),
+GitHub Actions with SHA-pinned steps.
 
 **Source of truth:** doc-lattice checkout at `/home/guardantix/workspace/repos/tooling/doc-lattice`,
 pinned at extraction SHA `38f00d6` (main, 2026-08-05). If doc-lattice main has moved when a task
@@ -32,10 +33,17 @@ runs, STOP and re-pin with the maintainer. The extraction decision record is
   (`scanner.*` strings), witness scripts in `guard_witnesses.py`, and the fuzz baseline TSV
   header `# doc-lattice shell taint fuzzer baseline` stay byte-identical.
 - **Frozen artifacts stay byte-identical:** `tests/fixtures/github_ci_checkpoint/` (entire tree
-  including `MANIFEST.sha256`), `tests/fixtures/shell_guard_debt.json`,
-  `tests/fixtures/shell_guard_retirements.json`,
+  including `MANIFEST.sha256`), `tests/fixtures/shell_guard_retirements.json`,
   `tests/fixtures/corpus_differential_acknowledgements.json`,
   `tests/fixtures/shell_taint_fuzz_baseline.tsv`. Never regenerate any of them in this port.
+- **Amendment (Task 5 finding):** `tests/fixtures/shell_guard_debt.json` is NOT byte-portable
+  across the package rename: origin fingerprints hash the guarded modules' import statements,
+  which carry the dotted package root. It is regenerated EXACTLY ONCE, at Task 5, via
+  `check_guard_inventory.py --emit-debt`, under this identity proof: the origin id set, record
+  count, and every non-fingerprint field must be identical to the doc-lattice fixture, with only
+  `fingerprint` values differing; the diff proving this is committed to the task report. This is
+  the upstream-sanctioned "guard legitimately moves" case (every guard moved repos). Any later
+  regeneration falls back under the never rule.
 - **`src/doc_lattice_shell_lint/` still matches the marker regex** (`doc` + `_` + `lattice`).
   Every workflow workaround that binds such paths through env vars (the `REPLAYED_PATHS`
   binding with its AD-17 comment) must be preserved, not simplified away.
@@ -73,18 +81,17 @@ git -C /home/guardantix/workspace/repos/tooling/doc-lattice-shell-lint checkout 
 
 ---
 
-### Task 1: Scaffold trim and toolchain alignment
+### Task 1: Scaffold trim and dependency alignment
 
-Remove gx-new placeholder modules the scanner does not need, and switch the type checker to ty
-(the scanner source carries `# ty: ignore[code]` suppressions; pyright neither honors them nor
-passes on this code).
+Remove gx-new placeholder modules the scanner does not need. The type checker is ALREADY ty:
+the maintainer swapped pyright for ty in dev deps, `.pre-commit-config.yaml`, and ci.yml before
+this plan executes (verified 2026-08-05). Do not touch those three surfaces for ty.
 
 **Files:**
 - Delete: `src/doc_lattice_shell_lint/constants.py`, `datetime_utils.py`, `io_boundary.py`,
   `path_utils.py`; `tests/test_constants.py`, `tests/test_datetime_utils.py`,
   `tests/test_io_boundary.py`, `tests/test_path_utils.py`
-- Modify: `pyproject.toml`, `.github/workflows/ci.yml`, `tests/test_conventions.py`,
-  `.pre-commit-config.yaml` (only if it names pyright)
+- Modify: `pyproject.toml`, `tests/test_conventions.py`
 - Keep: `src/doc_lattice_shell_lint/error_types.py` (the vendored exception base; its
   `ProjectError(message, code)` / `ConfigError(message)` signatures already match doc-lattice's)
 
@@ -110,18 +117,19 @@ dev = [
 ]
 ```
 
-(Drop typer, rich, pydantic, pytest-mock, pyright, hypothesis: nothing in the ported set uses
-them. The CLI in Task 7 is argparse.)
+(Drop typer, rich, pydantic, pytest-mock, hypothesis: nothing in the ported set uses them. The
+CLI in Task 7 is argparse. Keep ty exactly as the maintainer configured it.)
 
 - [ ] **Step 3: In `tests/test_conventions.py`**, remove `test_no_raw_constant_strings` and the
   `VALID_STATUSES` import (its source module is gone). Keep the other three convention tests.
-- [ ] **Step 4: In `.github/workflows/ci.yml` code-quality job**, replace the pyright step with
-  `uv run --no-sync ty check src/`. Leave everything else untouched in this task.
-- [ ] **Step 5: `uv lock` then `uv sync --group dev`.** `tests/test_cli.py` will fail to import
-  (typer removed); that is expected until Task 7. Run everything else:
-  `uv run --group dev pytest --ignore=tests/test_cli.py` and
-  `uv run --group dev ruff check src tests` must pass.
-- [ ] **Step 6: Commit** `chore: trim scaffold placeholders, swap pyright for ty, set deps`
+- [ ] **Step 4: Replace `src/doc_lattice_shell_lint/cli.py` with a minimal placeholder** (module
+  docstring noting Task 7 replaces it; `def main(argv: list[str] | None = None) -> int` that
+  prints nothing and returns 0; no typer/rich), and rewrite `tests/test_cli.py` to assert
+  `main([]) == 0`. This keeps ty, pytest, and the coverage gate green through Tasks 2-6.
+- [ ] **Step 5: `uv lock` then `uv sync --group dev`.** Then `uv run --group dev pytest`,
+  `uv run --group dev ruff check src tests`, and `uv run --group dev ty check src` must all pass,
+  coverage gate included.
+- [ ] **Step 6: Commit** `chore: trim scaffold placeholders and set dependencies`
 
 ---
 
@@ -246,7 +254,9 @@ Expected: no output. Same for the four single-file fixtures.
 
 - [ ] **Step 4: Commit** `feat: port frozen corpus, guard debt, baselines, research artifacts`
 
----### Task 5: Port the test suite (mechanical set)
+---
+
+### Task 5: Port the test suite (mechanical set)
 
 Everything except the two CLI-lockstep tests (Task 6), the workflow-pinning tests (Task 9), and
 the self-certification test (Task 8).
@@ -650,6 +660,12 @@ Any occurrence in MOVED files, and nothing else:
 | S5 | `SCANNER_MODULE = "src/doc_lattice/github_ci/shell_scanner.py"` (sweep) | `"src/doc_lattice_shell_lint/shell_scanner.py"` |
 | S6 | test literals `src/doc_lattice/github_ci/...` | `src/doc_lattice_shell_lint/...` |
 | W1 | ci.yml `REPLAYED_PATHS` / `BASE_GATE_INPUTS` package paths | per Task 9 Step 2 |
+
+Forced consequences of the rows above are also permitted when enumerated in the task report and
+audited in review: import reordering ruff I001 demands after a root rewrite (T1+M1), path-depth
+index changes where the new layout is one directory shallower (S5), assertion updates on values
+derived from rewritten constants (S2), and unused-import removals orphaned by the Task 5
+excision. Task 5's report carries the eight instances that occurred.
 
 NEVER rewritten (byte-identical): `doc[-_.]+lattice` regexes; `scan_doc_lattice_invocations`,
 `direct_doc_lattice_invocations`, `analyze_marker_taint` names; guard origin identifier strings;
