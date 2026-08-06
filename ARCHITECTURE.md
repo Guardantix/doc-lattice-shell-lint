@@ -1915,9 +1915,10 @@ the root is now the whole distribution package rather than one directory inside 
 consequence is load bearing: any module added to this package enters guard discovery. `cli.py` and
 `workflow_bodies.py` therefore must not spell guard-protocol names such as the `GuardRefusal`
 constructor, and read guard identity off `ShellScanResult.incomplete_reason` and
-`ShellScanResult.guard_id` instead. A module that does need to construct a guard belongs in
-`GUARDED_MODULES` in `tests/guard_witnesses.py`, with `from __future__ import annotations`, per
-AD-20.
+`ShellScanResult.guard_id` instead. A module that does need to construct a guard takes two edits,
+not one: its path joins `GUARDED_MODULES` in `scripts/check_guard_inventory.py`, and every origin
+it constructs is classified in `tests/guard_witnesses.py`. The module itself needs
+`from __future__ import annotations`, per AD-20.
 
 **The CLI grammar is a snapshot, not a lockstep.** The scanner carries option tables mirroring
 doc-lattice's own CLI: which root options take arguments, which `reconcile` options take
