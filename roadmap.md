@@ -2,12 +2,13 @@
 
 This document is near empty by design.
 
-AD-23 in [ARCHITECTURE.md](ARCHITECTURE.md) froze this scanner's scope, and SL-1 records that the
-extraction did not reopen it. There is no feature backlog, and there is not meant to be one.
+SL-2 in [ARCHITECTURE.md](ARCHITECTURE.md) owns this scanner's frozen scope, adopting the freeze
+AD-23 first recorded in doc-lattice; SL-1 records that the extraction did not reopen it. There is
+no feature backlog, and there is not meant to be one.
 
 ## Release cadence
 
-Approximately never. A release happens when one of AD-23's three classes forces a change: a false
+Approximately never. A release happens when one of SL-2's three classes forces a change: a false
 negative a non-adversarial author plausibly writes by accident, an over-refusal that blocks a
 legitimate real-world workflow, or a crash or regression the frozen corpus, the fuzz baseline, or
 the suite catches. Dependency and interpreter maintenance is the other reason, and it is the more
@@ -15,7 +16,7 @@ likely one.
 
 ## Out of scope, permanently
 
-- **Deeper shell modeling for adversarial completeness.** AD-23 owns this. The scanner is an
+- **Deeper shell modeling for adversarial completeness.** SL-2 owns this. The scanner is an
   accident lint; soundness against an author who can edit workflows is a non-goal, and no amount
   of shell modeling reaches it.
 - **Generalizing the marker.** `doc[-_.]+lattice` is hardcoded. The frozen corpus, the fuzz

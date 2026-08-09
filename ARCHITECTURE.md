@@ -51,10 +51,12 @@ in place:
 - They reference doc-lattice's own `README.md` and sibling decisions for the managed-artifact,
   environment-protection, and human-review controls (AD-16, AD-23's context). Those controls live
   in doc-lattice and are not reproduced here. This package is the lint; it was never the boundary.
+  SL-2 restates that rationale for a distribution with many adopting repositories rather than one,
+  and is the record that governs; AD-23 below is its provenance and is not edited to track it.
 
 Authoritative history for all six, including the pull requests and review rounds that produced
 them, remains in the doc-lattice repository. SL-1 below is this repository's own record and is
-where changes to any of the above are reconciled.
+where changes to any of the above are reconciled. SL-2 owns the scope freeze itself.
 
 ### AD-17: CI shell marker certification is inverted
 
@@ -1995,7 +1997,8 @@ step would spell an uncertified marker form in a run body. Hiding it behind an `
 would satisfy the scanner while defeating what AD-17 is for, so the step is omitted and the
 verification is done by hand after a release.
 
-**AD-23 governs future changes here.** The three-class rule is unchanged by the move: work is
+**The scope freeze governs future changes here.** The three-class rule is unchanged by the move,
+and SL-2 is where it is now owned and stated. Work is
 limited to a false negative a non-adversarial author plausibly writes by accident, an over-refusal
 that blocks a legitimate real-world workflow, and a crash or regression the frozen corpus, the
 fuzz baseline, or the suite catches. Modeling deeper shell semantics for adversarial completeness
@@ -2012,3 +2015,78 @@ indirection rather than by relaxing the scanner. Nothing about the analysis itse
 extraction: the modules, the corpus, the fuzz baseline, the witnesses, and the guard identifiers
 are byte-identical to `38f00d6` apart from the import roots the rename forced and the one
 regenerated fingerprint column recorded above.
+
+### SL-2: The scope freeze is this repository's own policy, not inherited history
+
+**Date:** 2026-08-06
+**Status:** Accepted
+**Context:** AD-23 above is one of the six records copied verbatim from doc-lattice at `38f00d6`,
+and the preamble to that section describes all six as history whose controls live in doc-lattice
+and are not reproduced here. SL-1's closing paragraph asserts that AD-23 governs future changes
+here, but it does so in passing, inside a record whose subject is extraction provenance. Between
+them the freeze is stated twice and owned by neither.
+
+The gap is not rhetorical. AD-23's decision text names the controls that hold the line the scanner
+does not: human review of workflow changes "enforced by the adopting repository's own branch
+governance per AD-16, together with the managed-artifact and environment-protection setup that
+README owns". Every one of those citations resolves into doc-lattice. That was exact while the
+scanner ran inside doc-lattice's own CI and had precisely one adopting repository. It is no longer
+exact for a distribution any repository can install: there is no single adopting repository,
+AD-16 governs a repository that no longer contains this code, and README there owns a managed
+setup this package neither ships nor requires. A maintainer following the citation lands somewhere
+that cannot answer the question they arrived with.
+
+The question surfaced concretely on 2026-08-06, when five scanner issues were transferred here
+from doc-lattice as #6 through #10. Three of them carry an `icebox` label applied under AD-23's
+accept-and-disclose disposition, and nothing in this repository said whether that disposition
+survived the move or lapsed with it.
+
+**Decision:** The scope freeze is adopted as this repository's own standing policy. AD-23 stays
+above exactly as extracted, unedited, as the provenance of the argument and the record of the
+roughly forty-issue backlog that motivated it. This record is where the freeze is owned, and where
+a future change to it is made.
+
+**The freeze.** This package is a best-effort accident lint. Soundness against a deliberate
+adversary is a non-goal, and known certify-anyway and over-refusal corner cases inside the
+disclosed model are accepted behavior rather than defects. Work is limited to three classes: a
+false negative a non-adversarial author plausibly writes by accident; an over-refusal that blocks a
+legitimate real-world workflow; and a crash or regression the frozen corpus, the fuzz baseline, or
+the suite catches. Modeling deeper shell semantics for adversarial completeness is out of scope,
+whatever severity a report assigns. The extraction did not reopen it and neither does this record.
+
+**Who holds the line the scanner does not.** The adopting repository, meaning whoever installs
+this package and runs it over their workflows. This package ships no such control and cannot: it
+is a lint invoked on run bodies, with no view of who may edit them or under what review. An author
+who can add or edit a workflow already executes arbitrary code in CI and steps around a
+shell-layer marker analysis trivially, through another interpreter or by editing the audited state
+directly. The control that answers that author is human review of workflow changes, enforced by
+the installing repository's own branch governance, whatever form that takes there. doc-lattice's
+AD-16 and its managed-artifact and environment-protection setup are one instance of that pattern,
+now one consumer among others rather than the referent. README's "It is not a security boundary"
+states the same thing at the point of use and is the user-facing owner of it.
+
+**Triage disposition.** AD-19's file-and-pin default stays narrowed to accept-and-disclose, as
+AD-23 narrowed it. A boundary-extension report outside the three classes is not filed as an issue;
+pinning the certifying body in the suite stays available where a pin is cheap, and a new fuzz
+signature falling outside the classes joins the baseline citing this record. AD-19's
+model-integrity class is untouched by any of this: an analysis silently lacking coverage it claims
+is a defect at any scope, and AD-19's verification bar stands, so an unreproduced report is still
+not triaged at all. The three transferred issues keep the labels they arrived with, which is the
+disposition AD-23 produced and not a fresh judgment made here.
+
+One of them sits on the seam and is called out rather than quietly settled. #9 asks that every
+fail-closed guard origin get a test or an explicit unreachable justification, with 65 of 194
+origins frozen as debt per AD-20. Read as adversarial completeness it is outside the three
+classes; read as model integrity, an inverted or shadowed guard condition is exactly an analysis
+lacking coverage it claims, which AD-19 keeps in scope at any freeze. Its `icebox` label carries
+over unchanged, and which of the two readings governs is left open on the issue itself rather than
+decided by this record.
+
+**Consequences:** The freeze has an owner in the repository that ships the code, and a reader
+asking what is in scope no longer has to resolve a citation into a repository that does not carry
+the scanner. Nothing about the analysis, the gates, or the labels changes: this record restates a
+policy already in force and corrects where it points, and no guard, gate, modeled flow, or issue
+disposition moves because of it. The cost is that the freeze is now stated in four places, AD-23
+as history, README and the scanner's own docstring at the point of use, and here as policy, so a
+future change to the scope has to land in this record and be reflected in both rather than in
+AD-23, which is frozen provenance and must not be edited to track it.

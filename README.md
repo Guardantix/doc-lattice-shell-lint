@@ -18,8 +18,8 @@ directly. The control that holds that line is human review of workflow changes, 
 adopting repository's own branch governance.
 
 Known certify-anyway and over-refusal corner cases inside the disclosed model are accepted
-behavior, not defects. [AD-23](ARCHITECTURE.md) owns that scope and the three classes of change
-that remain in it.
+behavior, not defects. [SL-2](ARCHITECTURE.md) owns that scope and the three classes of change
+that remain in it, restating the freeze AD-23 first recorded in doc-lattice.
 
 ## Install
 
@@ -117,7 +117,7 @@ This contract is body-local and marker-anchored, not a general proof that dynami
 is safe. The lint does not aggregate across bodies, steps, jobs, `uses:` actions, or reusable
 workflows. [AD-18](ARCHITECTURE.md) owns the modeled-flow boundary and records which shell
 constructs the analysis interprets, which it deliberately does not, and where the absence of
-evidence is a disclosed gap rather than a safety claim; [AD-23](ARCHITECTURE.md) owns that scope
+evidence is a disclosed gap rather than a safety claim; [SL-2](ARCHITECTURE.md) owns that scope
 and the disposition of corner cases outside it.
 
 In practice this means marker-free dynamic execution still certifies. `curl ... | bash`,

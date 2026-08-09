@@ -8,7 +8,8 @@ extracted verbatim from doc-lattice at commit `38f00d6` on 2026-08-05.
 - [README.md](README.md) owns supported user behavior, the CLI contract, provenance, and the
   release procedure.
 - [ARCHITECTURE.md](ARCHITECTURE.md) owns durable decisions: AD-17 through AD-23 inherited from
-  doc-lattice, and SL-1, which owns the extraction and the frozen scope.
+  doc-lattice, SL-1, which owns the extraction, and SL-2, which owns the frozen scope and the
+  triage disposition that follows from it.
 - [CHANGELOG.md](CHANGELOG.md) owns release history.
 - [roadmap.md](roadmap.md) owns future direction.
 
@@ -34,7 +35,7 @@ consequences bite immediately:
   binding and dereference the variable in the body. Only `run` scalars are extracted, so an `env:`
   value is not scanned. `tests/test_workflow_shell_certification.py` holds every run body in this
   repository to certifying under its own scanner.
-- AD-23's three-class scope rule governs new scanner work: a false negative a non-adversarial
+- SL-2's three-class scope rule governs new scanner work: a false negative a non-adversarial
   author plausibly writes by accident, an over-refusal that blocks a legitimate real-world
   workflow, and a crash or regression the frozen corpus, the fuzz baseline, or the suite catches.
   Adversarial completeness is out of scope whatever severity a report assigns.
@@ -91,7 +92,7 @@ hygiene checks. If a hook changes a file, re-stage it before committing.
 It generates run bodies from a compositional grammar, executes each one, and reports every body
 Bash runs the authored marker in that the scanner certified. Run `--self-check` first: it validates
 the execution oracle in both directions, and a fuzz result means nothing if that fails. The
-baseline records the known-failing recipes accepted as disclosed behavior under AD-23 in
+baseline records the known-failing recipes accepted as disclosed behavior under SL-2 in
 [ARCHITECTURE.md](ARCHITECTURE.md), so a run exits non-zero only for a signature outside it.
 Unlike the guard inventory and the corpus differential, no CI job or commit hook runs this tool;
 it is a contributor-run control, so a scanner or taint change is only checked against it if you
@@ -100,14 +101,14 @@ run it.
 The baseline is specific to the seed and iteration count it was captured at, which is the seed 1
 run above. Other seeds surface further signatures, most of them the same known families, so a clean
 gate run is evidence about that seed rather than proof that no unbaselined signature exists. Widen
-the search with another seed when a change is broad, and triage what it finds against AD-23's
+the search with another seed when a change is broad, and triage what it finds against SL-2's
 scope classes. Regenerate the baseline with `--write-baseline` only after that triage, either
 because a recorded behavior legitimately changed or because a new signature was accepted as out of
 scope; never to silence an untriaged finding and never to absorb another seed's signatures.
 
 To score a hand-written body instead of a generated one, import `Case`, `Recipe`, and `execute`
 from that script and pair `execute` with `scan_doc_lattice_invocations`. That is how a suspected
-false certification and its control get confirmed before AD-23 triage.
+false certification and its control get confirmed before SL-2 triage.
 
 Changes to the taint analysis or the scanner should be checked against this tool as well as
 pytest, since the suite pins known behavior while the fuzzer searches for behavior nobody has
