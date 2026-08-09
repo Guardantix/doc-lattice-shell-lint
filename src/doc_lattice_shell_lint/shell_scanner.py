@@ -3927,7 +3927,7 @@ def direct_doc_lattice_invocations(
     aliasing, and a simple command's redirection operand whose exact value every reaching path
     fixes to one literal are modeled; every other dynamic resource identity is not. See AD-18 in
     ARCHITECTURE.md for the boundary that sentence summarizes. This analysis is a best-effort
-    lint for accidental or naive invocations, not a boundary against a deliberate author; AD-23
+    lint for accidental or naive invocations, not a boundary against a deliberate author; SL-2
     in ARCHITECTURE.md owns that scope and the three classes of scanner work it admits.
 
     Args:

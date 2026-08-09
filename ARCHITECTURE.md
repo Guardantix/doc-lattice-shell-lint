@@ -2086,7 +2086,7 @@ decided by this record.
 asking what is in scope no longer has to resolve a citation into a repository that does not carry
 the scanner. Nothing about the analysis, the gates, or the labels changes: this record restates a
 policy already in force and corrects where it points, and no guard, gate, modeled flow, or issue
-disposition moves because of it. The cost is that the freeze is now stated in three places, AD-23
-as history, README at the point of use, and here as policy, so a future change to the scope has to
-land in this record and be reflected in README rather than in AD-23, which is frozen provenance
-and must not be edited to track it.
+disposition moves because of it. The cost is that the freeze is now stated in four places, AD-23
+as history, README and the scanner's own docstring at the point of use, and here as policy, so a
+future change to the scope has to land in this record and be reflected in both rather than in
+AD-23, which is frozen provenance and must not be edited to track it.
