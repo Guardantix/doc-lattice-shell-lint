@@ -117,7 +117,7 @@ This contract is body-local and marker-anchored, not a general proof that dynami
 is safe. The lint does not aggregate across bodies, steps, jobs, `uses:` actions, or reusable
 workflows. [AD-18](ARCHITECTURE.md) owns the modeled-flow boundary and records which shell
 constructs the analysis interprets, which it deliberately does not, and where the absence of
-evidence is a disclosed gap rather than a safety claim; [AD-23](ARCHITECTURE.md) owns that scope
+evidence is a disclosed gap rather than a safety claim; [SL-2](ARCHITECTURE.md) owns that scope
 and the disposition of corner cases outside it.
 
 In practice this means marker-free dynamic execution still certifies. `curl ... | bash`,
